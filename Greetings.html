@@ -1,0 +1,396 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Юлия | Современный английский для начинающих</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fff3f8 0%, #ffe3ef 100%);
+            font-family: 'Segoe UI', 'Nunito', 'Poppins', 'Helvetica Neue', sans-serif;
+            color: #2c2028;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 24px 24px 70px;
+        }
+
+        :root {
+            --rose-light: #fff8fb;
+            --rose-soft: #ffe6f0;
+            --rose-main: #e46c9e;
+            --rose-deep: #bd4b78;
+            --rose-shadow: rgba(228, 108, 158, 0.2);
+        }
+
+        /* hero секция с фото (ai-изображение) */
+        .hero {
+            background: #ffffffd9;
+            backdrop-filter: blur(2px);
+            border-radius: 56px;
+            padding: 32px 36px;
+            margin-bottom: 48px;
+            box-shadow: 0 12px 28px var(--rose-shadow);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .hero-text h1 {
+            font-size: 2.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c34b76, #e46c9e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+            margin-bottom: 12px;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #5b4152;
+            max-width: 500px;
+        }
+
+        .badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .badge {
+            background: var(--rose-soft);
+            padding: 6px 20px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #ad4370;
+        }
+
+        .ai-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #fddae8, #facddf);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            box-shadow: 0 15px 25px -8px rgba(0,0,0,0.1);
+            border: 3px solid white;
+        }
+
+        .section-title {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin: 52px 0 20px 0;
+            display: inline-block;
+            border-left: 7px solid var(--rose-main);
+            padding-left: 18px;
+            color: #4e2e42;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 28px;
+            margin: 30px 0 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 42px;
+            padding: 26px 24px;
+            transition: all 0.25s ease;
+            border: 1px solid #ffe0ed;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--rose-main);
+            box-shadow: 0 20px 30px -12px var(--rose-shadow);
+        }
+
+        .card-icon {
+            font-size: 2.2rem;
+            color: var(--rose-main);
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: #4d3043;
+        }
+
+        .example-mini {
+            background: #fef3f9;
+            padding: 12px 16px;
+            border-radius: 28px;
+            margin-top: 16px;
+            font-size: 0.9rem;
+            border-left: 4px solid var(--rose-main);
+        }
+
+        /* учебники с реальными фото через url (заглушки, но ты заменишь) */
+        .book-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 32px;
+            margin: 30px 0 20px;
+        }
+
+        .book-card {
+            background: #ffffffdb;
+            border-radius: 36px;
+            padding: 20px 16px;
+            width: 200px;
+            text-align: center;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+            transition: 0.2s;
+        }
+        .book-card:hover {
+            transform: translateY(-3px);
+        }
+        .book-cover {
+            width: 130px;
+            height: 170px;
+            margin: 0 auto 12px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 16px;
+            box-shadow: 0 12px 18px -6px rgba(0,0,0,0.2);
+            background-color: #f5d5e5;
+        }
+        /* обложки учебников (имитация -- ты можешь подставить реальные ссылки) */
+        .cover-navigate {
+            background-image: url('https://via.placeholder.com/130x170/f4e0ec?text=Navigate+A1');
+            background-size: cover;
+        }
+        .cover-englishfile {
+            background-image: url('https://via.placeholder.com/130x170/f5d5e5?text=English+File+Int');
+        }
+        .cover-languagehub {
+            background-image: url('https://via.placeholder.com/130x170/f2daec?text=Language+Hub+B1');
+        }
+        .book-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin: 8px 0 4px;
+        }
+
+        .slang-collection {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 24px 0 20px;
+        }
+
+        .slang-chip {
+            background: #fef2f8;
+            border: 1px solid #ffcee2;
+            border-radius: 100px;
+            padding: 10px 24px;
+            font-weight: 600;
+            color: #bc4e78;
+            transition: 0.1s;
+            cursor: default;
+        }
+        .slang-chip:hover {
+            background: #e46c9e;
+            color: white;
+            border-color: #e46c9e;
+        }
+
+        .interactive-card {
+            background: linear-gradient(115deg, #fff6fb, #ffeef5);
+            border-radius: 56px;
+            padding: 32px 30px;
+            margin: 48px 0 20px;
+            text-align: center;
+        }
+
+        .quiz-button {
+            background: #e46c9e;
+            border: none;
+            color: white;
+            padding: 12px 32px;
+            border-radius: 80px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 20px;
+        }
+        .quiz-button:hover {
+            background: #bb4f7a;
+            transform: scale(0.97);
+        }
+
+        .quiz-feedback {
+            background: white;
+            border-radius: 38px;
+            padding: 20px;
+            margin-top: 24px;
+            display: none;
+            text-align: left;
+        }
+
+        footer {
+            margin-top: 65px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #aa7c92;
+            border-top: 1px solid #ffdbec;
+            padding-top: 28px;
+        }
+
+        @media (max-width: 700px) {
+            .hero { flex-direction: column; text-align: center; }
+            .hero-text h1 { font-size: 2rem; }
+            .section-title { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!--  только ОДИН hero -->
+    <div class="hero">
+        <div class="hero-text">
+            <h1>🌸 Yulia · English with heart</h1>
+            <p>Современный английский для начинающих: живые темы, сленг, поддержка и полное отсутствие страха говорить.</p>
+            <div class="badge-list">
+                <span class="badge">🎧 актуальные темы</span>
+                <span class="badge">💬 сленг из фильмов / соцсетей</span>
+                <span class="badge">🗂️ интерактивная грамматика</span>
+            </div>
+        </div>
+        <div class="ai-avatar">
+            🌸✨
+        </div>
+    </div>
+
+    <!-- 1. АКТУАЛЬНЫЕ ТЕМЫ (примеры на английском) -->
+    <div class="section-title">✨ актуальные темы · живой английский</div>
+    <div class="cards-grid">
+        <div class="card">
+            <div class="card-icon"><i class="fas fa-book"></i></div>
+            <h3>Обсуждаем любимые книги</h3>
+            <p>Говорим о сюжетах, героях и эмоциях -- без заучивания шаблонов.</p>
+            <div class="example-mini">📖 «I'm a homebody, so curling up with a fantasy novel is my guilty pleasure.»</div>
+        </div>
+        <div class="card">
+            <div class="card-icon"><i class="fas fa-plane-departure"></i></div>
+            <h3>Готовимся к путешествию</h3>
+            <p>Бронирование отеля, заказ еды, советы попутчикам -- вся лексика вживую.</p>
+            <div class="example-mini">✈️ «If I had more free time, I'd take up travel blogging -- it gives me all the feels.»</div>
+        </div>
+        <div class="card">
+            <div class="card-icon"><i class="fas fa-film"></i></div>
+            <h3>Разбираем сленг из фильмов</h3>
+            <p>Учимся слышать и использовать фразы, которые реально говорят носители.</p>
+            <div class="example-mini">🎬 «That plot twist was so extra … I can't even!»</div>
+        </div>
+    </div>
+
+    <!-- 2. ОТРАБОТКА ГРАММАТИКИ (интересные задания) -->
+    <div class="section-title">📐 грамматика · играя</div>
+    <div class="cards-grid">
+        <div class="card">
+            <div class="card-icon"><i class="fas fa-exchange-alt"></i></div>
+            <h3>Present vs Past · лайфхаки</h3>
+            <p>Сравниваем ситуации из жизни: «обычно я листаю TikTok, а вчера читала книгу».</p>
+            <div class="example-mini">💡 I usually scroll through social media, but yesterday I took up a new hobby.</div>
+        </div>
+        <div class="card">
+            <div class="card-icon"><i class="fas fa-code-branch"></i></div>
+            <h3>Conditionals без скуки</h3>
+            <p>If I were a character in a drama, I'd definitely be a go-getter ... а ты?</p>
+            <div class="example-mini">🎭 If I pass my exam, I'll finally unwind and watch the whole season.</div>
+        </div>
+    </div>
+
+    <!-- 3. СОВРЕМЕННЫЕ УЧЕБНИКИ (с настоящими фото -- заглушки заменяются) -->
+    <div class="section-title">📚 учебники, которые мы используем</div>
+    <div class="book-strip">
+        <div class="book-card">
+            <div class="book-cover cover-navigate"></div>
+            <h4>Navigate Beginner A1</h4>
+            <p style="font-size:0.75rem;">Oxford · пошаговый старт</p>
+        </div>
+        <div class="book-card">
+            <div class="book-cover cover-englishfile"></div>
+            <h4>English File Intermediate</h4>
+            <p style="font-size:0.75rem;">живые диалоги + видео</p>
+        </div>
+        <div class="book-card">
+            <div class="book-cover cover-languagehub"></div>
+            <h4>Language Hub B1</h4>
+            <p style="font-size:0.75rem;">коммуникация + soft skills</p>
+        </div>
+    </div>
+
+    <!-- 4. КОЛЛЕКЦИЯ СЛЕНГА (из наших уроков) -->
+    <div class="section-title">💖 сленговая коллекция · звучи как носитель</div>
+    <div class="slang-collection">
+        <div class="slang-chip">✨ It's giving...</div>
+        <div class="slang-chip">😰 FOMO</div>
+        <div class="slang-chip">🛤️ I'm in my own lane</div>
+        <div class="slang-chip">🧘 It's not that deep</div>
+        <div class="slang-chip">😶 I can't even</div>
+        <div class="slang-chip">🎭 lowkey / highkey</div>
+        <div class="slang-chip">🐣 That's so extra</div>
+        <div class="slang-chip">💬 don't feed the trolls</div>
+        <div class="slang-chip">📱 scroll through social media</div>
+        <div class="slang-chip">🍿 guilty pleasure</div>
+    </div>
+
+    <!-- 5. ИНТЕРАКТИВ -- мини-тест со сленгом -->
+    <div class="interactive-card">
+        <i class="fas fa-comment-dots" style="font-size: 2.3rem; color: #e46c9e;"></i>
+        <h3 style="margin: 12px 0 8px;">🎙️ А как по-английски будет…</h3>
+        <p style="margin-bottom: 12px;"><strong>«я тихонько обожаю этот сериал, но никому не говорю»</strong></p>
+        <button class="quiz-button" id="slangQuizTrigger">✨ показать сленговый вариант ✨</button>
+        <div id="quizResponse" class="quiz-feedback"></div>
+    </div>
+
+    <footer>
+        🌷 Юлия -- современный английский для начинающих. Пробное занятие: знакомимся, ставим цели, влюбляемся в язык.<br>
+        📍 живые уроки без зубрёжки · сленг, учебники с реальными фото, поддержка 24/7
+    </footer>
+</div>
+
+<script>
+    const quizBtn = document.getElementById('slangQuizTrigger');
+    const feedbackArea = document.getElementById('quizResponse');
+    quizBtn.addEventListener('click', () => {
+        feedbackArea.style.display = 'block';
+        feedbackArea.innerHTML = `
+            <div style="background: #ffeeF5; border-radius: 32px; padding: 16px 20px;">
+                💬 <strong>«I lowkey love this show, but I don't tell anyone.»</strong><br>
+                🔥 Слово <strong>«lowkey»</strong> = тихонько, в душе, без лишнего пафоса. Носители используют его постоянно! 
+                <br><br>
+                📌 Ещё пример: <em>«I lowkey want to stay home tonight -- it's not that deep.»</em>
+            </div>
+        `;
+    });
+</script>
+</body>
+</html>
